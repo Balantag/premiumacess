@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discord VIP Hub - Conteúdo Exclusivo & Consultoria</title>
+  <style>
+    :root {
+      --bg-dark: #0f1117;
+      --bg-card: #181b24;
+      --accent: #ff4655;
+      --accent-hover: #e03e4d;
+      --gold: #f59e0b;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #2d3748;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(180deg, rgba(24,27,36,0.95) 0%, rgba(15,17,23,0.95) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .badge-lock {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 70, 85, 0.15);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      border: 1px solid var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 5px;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Section titles */
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Pricing Cards */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .card.featured {
+      border: 2px solid var(--gold);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--gold);
+      color: #000;
+      font-weight: bold;
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      border-radius: 10px;
+      text-transform: uppercase;
+    }
+
+    .plan-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 15px;
+    }
+
+    .plan-price span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 25px;
+      flex-grow: 1;
+    }
+
+    .plan-features li {
+      margin-bottom: 10px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plan-features li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* News / Fofocas Grid */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+
+    .news-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .news-tag {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--gold);
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .news-title {
+      font-size: 1.1rem;
+      margin: 10px 0;
+      font-weight: 600;
+    }
+
+    /* Calculator */
+    .calc-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 600px;
+      margin: 0 auto 50px auto;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .form-group select, .form-group input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: #fff;
+    }
+
+    .calc-result {
+      background: rgba(255, 70, 85, 0.1);
+      border: 1px dashed var(--accent);
+      padding: 15px;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: bold;
+      margin-top: 20px;
+      display: none;
+    }
+
+    /* Reviews Section */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .review-name {
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+
+    .review-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+
+    .review-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge-lock">🔒 CONTEÚDO BLOQUEADO - ÁREA RESTRITA</div>
+    <h1>DISCORD ADVISORY SERVICES</h1>
+    <p class="subtitle">Acesso VIP a Builds, Guias de Tame, Dicas de Farm e Fofocas Exclusivas</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Abas de Navegação -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('poe')">Path of Exile 1 & 2</button>
+      <button class="tab-btn" onclick="openTab('survival')">Ark & Atlas</button>
+      <button class="tab-btn" onclick="openTab('torchlight')">Torchlight</button>
+      <button class="tab-btn" onclick="openTab('fofocas')">🔥 Fofocas VIP</button>
+      <button class="tab-btn" onclick="openTab('calc')">🧮 Calculadora</button>
+    </div>
+
+    <!-- TAB: POE 1 & 2 -->
+    <div id="poe" class="tab-content active">
+      <h2 class="section-title">Assinaturas do Azoatl & Wraeclast</h2>
+      <div class="pricing-grid">
+        <div class="card">
+          <div class="plan-title">Exile Descalço</div>
+          <div class="plan-price">R$ 19,90 <span>/mês</span></div>
+          <ul class="plan-features">
+            <li>Análise de PoB (sem xingamentos na transmissão)</li>
+            <li>Dicas de farm de Alch & Go em mapas T1</li>
+            <li>Explicação do motivo de você ter morrido para o Kitava</li>
+          </ul>
+          <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn">Assinar Agora</a>
+        </div>
+
+        <div class="card featured">
+          <div class="featured-badge">Mais Popular</div>
+          <div class="plan-title">Mirror Enjoyer</div>
+          <div class="plan-price">R$ 49,90 <span>/mês</span></div>
+          <ul class="plan-features">
+            <li>Tudo do plano anterior</li>
+            <li>Promessa verbal não vinculante de dropar Mageblood</li>
+            <li>Acesso prioritário no Discord para perguntas de PoE 2</li>
+            <li>Filtro de Loot personalizado com áudios gemidos</li>
+          </ul>
+          <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn">Assinar Agora</a>
+        </div>
+
+        <div class="card">
+          <div class="plan-title">Chris Wilson Partner</div>
+          <div class="plan-price">R$ 149,90 <span>/mês</span></div>
+          <ul class="plan-features">
+            <li>Aulas diretas de craft (onde você perde todos os seus Divines)</li>
+            <li>Análise de builds ruins enviadas pelos seus amigos</li>
+            <li>Direito de mandar 1 (um) áudio de reclamação no meu PV</li>
+          </ul>
+          <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn">Assinar VIP Supreme</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: ARK & ATLAS -->
+    <div id="survival" class="tab-content">
+      <h2 class="section-title">Planos de Domesticação & Sobrevivência</h2>
+      <div class="pricing-grid">
+        <div class="card">
+          <div class="plan-title">Bob da Praia</div>
+          <div class="plan-price">R$ 15,00 <span>/mês</span></div>
+          <ul class="plan-features">
+            <li>Localização exata de onde NÃO construir sua base</li>
+            <li>Tutorial de como não ser devorado por Raptors em 30s</li>
+            <li>Permissão para usar nossa forja por 10 minutos</li>
+          </ul>
+          <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn">Garantir Acesso</a>
+        </div>
+
+        <div class="card featured">
+          <div class="featured-badge">Alfa Tribe</div>
+          <div class="plan-title">Rei do Tame</div>
+          <div class="plan-price">R$ 59,90 <span>/mês</span></div>
+          <ul class="plan-features">
+            <li>Aviso antecipado quando a base do Atlas estiver afundando</li>
+            <li>Linha direta de socorro quando o Giga der rage</li>
+            <li>Dicas de navegação sem bater nas pedras</li>
+          </ul>
+          <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn">Virar Alfa</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: TORCHLIGHT -->
+    <div id="torchlight" class="tab-content">
+      <h2 class="section-title">Torchlight Speedrunner Pass</h2>
+      <div class="pricing-grid">
+        <div class="card">
+          <div class="plan-title">Loot Casual</div>
+          <div class="plan-price">R$ 12,90 <span>/mês</span></div>
+          <ul class="plan-features">
+            <li>Guia rápido de levaling sem perder a paciência</li>
+            <li>Análise do seu setup de Hero Skills</li>
+            <li>Lista de itens lendários superfaturados</li>
+          </ul>
+          <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn">Desbloquear</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: FOFOCAS -->
+    <div id="fofocas" class="tab-content">
+      <h2 class="section-title">🔥 Treta do Discord & Subcelebridades</h2>
+      <div class="news-grid">
+        <div class="news-card">
+          <span class="news-tag">BOMBA NO DISCORD</span>
+          <div class="news-title">Membro antigo abandona a call por causa de loot dropado no PoE: Veja os prints!</div>
+          <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn" style="margin-top: 10px;">Ler Matéria Completa</a>
+        </div>
+
+        <div class="news-card">
+          <span class="news-tag">SUBCELEBRIDADES</span>
+          <div class="news-title">Famoso streamer tenta jogar Ark solo e perde 3 dias de progresso para uma piranha.</div>
+          <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn" style="margin-top: 10px;">Ver Vídeo Sem Censure</a>
+        </div>
+
+        <div class="news-card">
+          <span class="news-tag">EXCLUSIVO</span>
+          <div class="news-title">Áudio vazado entrega o verdadeiro motivo de metade da galera não entrar mais no servidor.</div>
+          <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn" style="margin-top: 10px;">Ouvir Áudio Uncut</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: CALCULADORA -->
+    <div id="calc" class="tab-content">
+      <h2 class="section-title">Calculadora de Consultoria Privada</h2>
+      <div class="calc-box">
+        <div class="form-group">
+          <label>Selecione o Jogo:</label>
+          <select id="game-select">
+            <option>Path of Exile 1 / 2</option>
+            <option>Ark: Survival Evolved</option>
+            <option>Atlas</option>
+            <option>Torchlight Infinite</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tipo de Ajuda Solicitada:</label>
+          <select>
+            <option>Arrumar build que tá dando dano negativo</option>
+            <option>Ajudar a domar Dino enquanto durmo</option>
+            <option>Explicar mecânica de league por 2 horas</option>
+            <option>Carregar em Boss de jogo</option>
+          </select>
+        </div>
+        <button class="btn" onclick="calculateCost()">Calcular Orçamento</button>
+
+        <div id="calc-result" class="calc-result">
+          <p id="calc-text"></p>
+          <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="btn" style="margin-top: 15px;">Pagar e Receber Ajuda</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO DE AVALIAÇÕES / DEPOIMENTOS DOS AMIGOS -->
+    <h2 class="section-title" style="margin-top: 60px;">Avaliações de Clientes Notáveis</h2>
+    <p class="subtitle" style="text-align: center; margin-bottom: 20px;">Veja o que os membros sumidos do servidor dizem sobre nossa consultoria:</p>
+    
+    <div class="reviews-grid">
+      
+      <div class="review-card">
+        <div class="review-header">
+          <span class="review-name">Igor Carvalho</span>
+          <span class="review-stars">★☆☆☆☆</span>
+        </div>
+        <div class="review-status">Offline há 140 dias</div>
+        <div class="review-text">"Paguei o plano Mirror Enjoyer e ele só me mandou um filtro de loot que fazia barulho de galinha quando caía item de Scroll. Odiei, nota 10."</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <span class="review-name">Sord</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <div class="review-status">Offline há 85 dias</div>
+        <div class="review-text">"Pedi ajuda no Ark porque minha base tava pegando fogo. A consultoria me atendeu em 2 minutos e explicou que o fogo era culpa minha. Profissionalismo puro."</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <span class="review-name">Sattow</span>
+          <span class="review-stars">★☆☆☆☆</span>
+        </div>
+        <div class="review-status">Offline há 210 dias</div>
+        <div class="review-text">"Assinei a fofoca VIP pra ver quem tava falando mal de mim e descobri que o conteúdo exclusivo era só o vídeo do Rick Astley. Não aceitam reembolso."</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <span class="review-name">Bahiano</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <div class="review-status">Offline há 45 dias</div>
+        <div class="review-text">"O melhor serviço de Torchlight do Discord. Não entendi nada do que ele falou, mas dei 5 estrelas porque ele me deu 10 de Gold."</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <span class="review-name">Djackson Sales</span>
+          <span class="review-stars">★★☆☆☆</span>
+        </div>
+        <div class="review-status">Offline há 300 dias</div>
+        <div class="review-text">"Enviei meu PoB pra ele analisar no plano básico. Ele olhou por 3 segundos, deu uma risada alta na call e mutou o microfone."</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <span class="review-name">Dokas</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <div class="review-status">Offline há 60 dias</div>
+        <div class="review-text">"Serviço nota mil. Graças ao plano do Atlas meu barco não afundou nos primeiros 10 minutos de jogo, afundou no 11º."</div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <span class="review-name">Marlon</span>
+          <span class="review-stars">★☆☆☆☆</span>
+        </div>
+        <div class="review-status">Visto por último em um servidor aleatório</div>
+        <div class="review-text">"Mandei uma dúvida simples sobre PoE 2 no chat do Discord e recebi esse link. Sinceramente, preferia ter sido xingado de graça."</div>
+      </div>
+
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Discord Advisory Services Inc. Todos os direitos reservados.</p>
+      <p><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">Termos de Uso e Política de Privacidade</a></p>
+    </footer>
+
+  </div>
+
+  <script>
+    function openTab(tabName) {
+      const contents = document.querySelectorAll('.tab-content');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      contents.forEach(content => content.classList.remove('active'));
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(tabName).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+
+    function calculateCost() {
+      const resultBox = document.getElementById('calc-result');
+      const text = document.getElementById('calc-text');
+      const game = document.getElementById('game-select').value;
+
+      let cost = "";
+      if (game.includes("Path of Exile")) {
+        cost = "150 Divine Orbs ou R$ 89,90 no Pix";
+      } else if (game.includes("Ark")) {
+        cost = "1.000 Element + 1 T-Rex Mutado";
+      } else if (game.includes("Atlas")) {
+        cost = "50.000 Ouro + 1 Galleon Equipado";
+      } else {
+        cost = "500 Flame Element";
+      }
+
+      text.innerHTML = `Custo estimado da consultoria: <br><span style="color: var(--gold); font-size: 1.2rem;">${cost}</span>`;
+      resultBox.style.display = "block";
+    }
+  </script>
+</body>
+</html>
